@@ -9,32 +9,98 @@
 <body>
 
 <header>
-  <nav>
-    <h1>Your Name</h1>
+  <nav class="navbar">
+    <h1>Jobelyn</h1>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
     <button id="toggleMode">🌙</button>
   </nav>
 </header>
 
-<section class="hero">
-  <img src="profile.jpg" alt="Profile" class="profile" />
-  <h2>Hello, I'm Your Name</h2>
-  <p>Web Developer | Student</p>
+<section class="hero" id="home">
+  <img src="pic.jpg" alt="Profile" class="profile" />
+  <h2>Hello, I'm Jobelyn Britos</h2>
+  <p>Web Developer | BS Information Technology Student</p>
   <a href="cv.pdf" download class="btn">Download CV</a>
 </section>
 
-<section class="projects">
+<section class="about" id="about">
+  <h2>About Me</h2>
+  <p>
+    I am a passionate BS Information Technology student with strong interest in web development and technology. 
+    I build systems such as inventory management, employee information systems, and interactive games. 
+    I enjoy solving problems, designing user-friendly interfaces, and continuously learning new skills 
+    to improve my projects.
+  </p>
+
+  <p>
+    My goal is to become a skilled developer who can create impactful digital solutions for businesses 
+    and communities.
+  </p>
+</section>
+
+<section class="skills" id="skills">
+  <h2>Programming Languages</h2>
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+    <li>PHP</li>
+    <li>Python</li>
+    <li>MySQL</li>
+  </ul>
+</section>
+
+<section class="skills" id="skills">
+  <h2>Skills</h2>
+  <ul>
+    <li>Web Development</li>
+    <li>Frontend & Backend Development</li>
+    <li>Database Design (BCNF)</li>
+    <li>System Development</li>
+    <li>UI/UX Design</li>
+  </ul>
+</section>
+
+<section class="achievements">
+  <h2>Achievements & Highlights</h2>
+  <ul>
+    <li>Developed Smart Inventory and Sales Prediction System</li>
+    <li>Built Employee Information System with Payroll & Attendance</li>
+    <li>Created "Maze of the Forgotten" Game using Phaser 3</li>
+    <li>Completed multiple academic and system development projects</li>
+  </ul>
+</section>
+
+<section class="projects" id="projects">
   <h2>Projects</h2>
+
   <div class="project-card">
     <img src="project1.jpg" />
     <h3>Smart Inventory System</h3>
+    <p>A system for managing products, sales, and predictions.</p>
   </div>
+
   <div class="project-card">
     <img src="project2.jpg" />
-    <h3>Employee System</h3>
+    <h3>Employee Information System</h3>
+    <p>Tracks attendance, payroll, and employee status.</p>
   </div>
+
+  <div class="project-card">
+    <img src="maze.jpg" />
+    <h3>Maze of the Forgotten (Game)</h3>
+    <p>An adventure puzzle game with dynamic maze and story progression.</p>
+  </div>
+
 </section>
 
-<section class="contact">
+<section class="contact" id="contact">
   <h2>Contact Me</h2>
 
   <div class="socials">
@@ -70,7 +136,7 @@
 <script src="script.js"></script>
 </body>
 
-<!-- style.css -->
+
 <style>
 body {
   margin: 0;
@@ -85,11 +151,33 @@ body.light {
   color: black;
 }
 
-nav {
+.navbar {
   display: flex;
   justify-content: space-between;
-  padding: 20px;
+  align-items: center;
+  padding: 15px 30px;
+  background: #1e293b;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #38bdf8;
+}
+
 
 .hero {
   text-align: center;
@@ -176,11 +264,33 @@ form input, form textarea {
   .hero { padding: 20px; }
 }
 </style>
-
-<!-- script.js -->
 <script>
+
 document.getElementById("toggleMode").onclick = () => {
   document.body.classList.toggle("light");
 };
+
+
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    const top = window.scrollY;
+    const offset = sec.offsetTop - 200;
+    const height = sec.offsetHeight;
+
+    if (top >= offset && top < offset + height) {
+      sec.style.opacity = 1;
+      sec.style.transform = "translateY(0)";
+    }
+  });
+});
+
+
+sections.forEach(sec => {
+  sec.style.opacity = 0;
+  sec.style.transform = "translateY(50px)";
+  sec.style.transition = "0.6s";
+});
 </script>
 </html>
